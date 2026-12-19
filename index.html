@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b5fff">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<title>Compass Target</title>
+<style>
+  :root { color-scheme: light dark; --bg:#f6f7f9; --card:#fff; --text:#14171c; --muted:#5b6472; --accent:#0b5fff; --line:#d5d9e0; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0f1216; --card:#1a1f27; --text:#eef1f5; --muted:#9aa4b2; --accent:#5b9bff; --line:#2c3440; } }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.4 system-ui, sans-serif; background:var(--bg); color:var(--text); }
+  main { max-width:28rem; margin:0 auto; padding:1.25rem; display:grid; gap:1rem; }
+  h1 { font-size:1.1rem; margin:0; color:var(--muted); font-weight:600; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:1rem; }
+  #angle { font-size:4.5rem; font-weight:700; text-align:center; letter-spacing:-0.02em; }
+  #source { text-align:center; color:var(--muted); min-height:1.4em; }
+  label { display:block; font-weight:600; margin-bottom:.35rem; }
+  .hint { font-weight:400; color:var(--muted); }
+  input { width:100%; font-size:1.25rem; padding:.7rem .8rem; border-radius:10px; border:1px solid var(--line); background:var(--bg); color:var(--text); }
+  .field + .field { margin-top:1rem; }
+  #gps { color:var(--muted); font-size:.9rem; }
+  #message { min-height:1.4em; color:var(--muted); }
+  button { width:100%; font-size:1.2rem; font-weight:700; padding:1rem; border:0; border-radius:12px; background:var(--accent); color:#fff; }
+  button:disabled { opacity:.4; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Compass Target</h1>
+  <section class="card">
+    <div id="angle">—</div>
+    <div id="source"></div>
+  </section>
+  <section class="card">
+    <div class="field">
+      <label for="typed">Angle <span class="hint">(optional, overrides the compass)</span></label>
+      <input id="typed" type="number" inputmode="decimal" step="any" placeholder="e.g. 40">
+    </div>
+    <div class="field">
+      <label for="distance">Distance in metres</label>
+      <input id="distance" type="number" inputmode="decimal" step="any" min="0" placeholder="e.g. 30">
+    </div>
+  </section>
+  <div id="gps">GPS: waiting…</div>
+  <div id="message"></div>
+  <button id="show" type="button" disabled>Show on map</button>
+</main>
+<script type="module">
+  import { init } from './app.js';
+  init({ doc: document, win: window, geolocation: navigator.geolocation });
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
